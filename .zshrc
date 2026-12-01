@@ -312,3 +312,6 @@ fi
 
 # ---- Claude LSP Support ----
 export ENABLE_LSP_TOOL=1
+
+# ---- Homebrew: auto-updating casks mit upgraden ----
+export HOMEBREW_UPGRADE_GREEDY=1
