@@ -9,7 +9,7 @@ Central rules for spawning subagents; skills reference this file.
 - Agents return facts (paths, error lines, exit codes), no judgments. Review every result.
 - Brief precisely: goal, scope, expected output.
 - Parallel only for independent tasks without shared writes; spawn in one message.
-- Sonnet agents: max 2 in total per run across all profiles. If the session itself runs on Sonnet, spawn no Sonnet agents; use Haiku only, and only if Haiku can handle the task, otherwise do it yourself.
+- Sonnet agents: max 2 in total per run across all profiles, also when the session itself runs on Sonnet.
 
 ## Profiles
 
