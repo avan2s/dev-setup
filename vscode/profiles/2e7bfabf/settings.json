@@ -118,7 +118,6 @@
   "[xml]": {
     "editor.defaultFormatter": "redhat.vscode-xml",
   },
-  "diffEditor.hideUnchangedRegions.enabled": false,
   "git.openRepositoryInParentFolders": "always",
   "[dockercompose]": {
     "editor.insertSpaces": true,
