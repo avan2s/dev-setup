@@ -33,5 +33,8 @@ Grep is for text search only.
 - run tests, builds, linters and type checks via the `test-runner` subagent, then fix reported failures yourself
 - `test-runner` only gets the project's own commands (npm scripts, a single spec, lint/type-check of named files), never exploratory full-repo analyses or prompts with fallback/retry instructions
 - analyze failed GitHub Actions runs/jobs via the `ci-log-analyzer` subagent, then fix reported failures yourself
+- prototypes (requests like "q11 prototype", `/prototype`, skill `mattpocock-skills:prototype`, e.g. during a grilling): never build them yourself in the main session, spawn a fresh subagent (not `fork`) that calls the skill `mattpocock-skills:prototype`
+- prototype agent model: `sonnet` by default, if the user names another model pass it as `model`
+- prototype brief: the question, the variants/relevant decisions from the session, and the type (logic or UI); the agent never commits and only reports the finding and the path of the prototype
 - never commit or push on your own: ask first, every time
 - commit or push directly only if the user's latest message explicitly says so; once the user writes another message without repeating it, ask again
