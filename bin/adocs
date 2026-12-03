@@ -110,7 +110,7 @@ if git diff --cached --quiet -- "$project" bin/adocs; then
   info "No changes since the last snapshot."
 else
   info "Changes:"
-  git diff --cached --stat -- "$project" bin/adocs
+  git --no-pager diff --cached --stat -- "$project" bin/adocs
   git commit -q -m "$project${branch:+ ($branch)}: sync $(date '+%Y-%m-%d %H:%M')" -- "$project" bin/adocs
   info "Committed $(git log -1 --format='%h %s')"
 fi
