@@ -79,5 +79,6 @@ Akzeptanzkriterien
 3. User email: brief → `git config --get user.email` (your only Bash command) → `atlassianUserInfo`. Never write the email anywhere.
 4. Creator (fallback reporter) email equals user email → edit via `editJiraIssue`, only the named fields, merged into existing text, same rules as above.
 5. Otherwise (different, hidden, unknown) or brief says "kommentieren" → German comment via `addOrEditJiraIssueComment` only.
-6. Don't change status, assignee, priority, labels or epic links unless the brief says so (applies to new tickets too).
-7. Reply `KEY – geändert: <fields> – <URL>` or `KEY – kommentiert (fremdes Ticket, Ersteller: <Name>) – <URL>`.
+6. Changing the issue type: set `issuetype` as `{"id": "<project's type id>"}`. Then load the new type's create metadata (step 1.3) and re-sort the whole ticket text into the new type's fields exactly as when creating it (rules 3–5): fill its dedicated fields, remove from `description` what now has a field. Never drop content: a section the new type has no field for moves into the field that fits best, is split across fitting fields, or else stays in `description`; report where it went.
+7. Don't change status, assignee, priority, labels or epic links unless the brief says so (applies to new tickets too).
+8. Reply `KEY – geändert: <fields> – <URL>` or `KEY – kommentiert (fremdes Ticket, Ersteller: <Name>) – <URL>`.
