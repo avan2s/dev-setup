@@ -162,6 +162,7 @@
   "chat.disableAIFeatures": true,
   "search.useIgnoreFiles": true,
   "window.title": "${dirty}${rootName}",
+  "xml.workspaceIndex.enabled": true,
   // "yaml.disableSchemaDetection": [
   //   "**/.github/workflows/*.yml",
   //   "**/.github/workflows/*.yaml",
