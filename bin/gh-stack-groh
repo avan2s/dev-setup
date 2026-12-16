@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+#
+# gh-stack-groh: sets all open branches of the current gh stack to their state
+# on origin, without rebasing or pushing. Run as `gh stack-groh`.
+#
+# Why: after someone else rebased the stack, `gh stack sync` skips the diverged
+# branches and rebases the outdated local ones instead of taking the remote.
+#
+# Aborts before touching any branch if the working tree is dirty, or a branch
+# has unpushed commits, is missing on origin or is checked out elsewhere.
+
+set -euo pipefail
+die() { echo "✗ $*" >&2; exit 1; }
+cd "$(git rev-parse --show-toplevel)"
+current=$(git branch --show-current)
+[ -n "$current" ] || die "Kein Branch ausgecheckt"
+[ -z "$(git status --porcelain)" ] || die "Uncommittete oder untracked Dateien vorhanden, nichts geaendert"
+json=$(gh stack view --json) || die "Kein Stack gefunden"
+branches=$(printf '%s' "$json" | jq -r '.branches[] | select(.isMerged | not) | .name')
+[ -n "$branches" ] || die "Keine offenen Branches im Stack"
+git fetch origin
+for b in $branches; do
+  git rev-parse -q --verify "refs/remotes/origin/$b" >/dev/null || die "$b fehlt auf origin, nichts geaendert"
+  tip=$(git rev-parse "refs/heads/$b")
+  log=$(git rev-parse --git-path "logs/refs/remotes/origin/$b")
+  git merge-base --is-ancestor "$tip" "origin/$b" || grep -qs "$tip" "$log" || die "$b hat ungepushte Commits, nichts geaendert"
+  path=$(git for-each-ref --format='%(worktreepath)' "refs/heads/$b")
+  [ "$b" = "$current" ] || [ -z "$path" ] || die "$b ist in einem anderen Worktree ausgecheckt: $path, nichts geaendert"
+done
+for b in $branches; do
+  if [ "$b" = "$current" ]; then git reset -q --hard "origin/$b"; else git branch -q --no-track -f "$b" "origin/$b"; fi
+  echo "✓ $b -> $(git rev-parse --short "$b")"
+done
